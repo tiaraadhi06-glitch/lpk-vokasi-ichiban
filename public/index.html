@@ -1,0 +1,247 @@
+<!doctype html>
+<!--
+  Landing page HTML (single-file) untuk:
+  "Lembaga Pelatihan Kerja — Penempatan ke Jepang"
+
+  Cara gunakan:
+  - Simpan file ini sebagai `index.html` dan buka di browser.
+  - Untuk pengembangan besar, pisahkan CSS ke `styles.css` dan JS ke `script.js`.
+
+  Struktur singkat:
+  - Header (logo + nav)
+  - Hero (headline, CTA)
+  - Program (kartu program pelatihan)
+  - Proses (langkah pendaftaran/penempatan)
+  - Testimonial
+  - FAQ
+  - Kontak / Form pendaftaran singkat
+  - Footer
+
+  Catatan responsive:
+  - Layout menggunakan Flexbox dan CSS Grid.
+  - Breakpoints utama: 640px (mobile), 900px (tablet), 1200px (desktop).
+  - Gambar menggunakan object-fit dan ukuran responsif.
+  - CTA jelas, navigasi di-collapse di mobile.
+
+  Anda dapat mengganti teks, gambar, dan warna sesuai brand.
+-->
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lembaga Pelatihan Kerja — Penempatan ke Jepang</title>
+  <meta name="description" content="Pelatihan teknis & soft-skill untuk kandidat yang akan dikirim kerja ke Jepang. Sertifikasi, bahasa, latihan kerja praktik." />
+  <link rel="stylesheet" href="style.css" />
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <!-- <div class="logo">JP</div> -->
+        <img src="images/logo.png" alt="Logo Lembaga" class="logo" />
+        <div>
+          <h1>LPK VOKASI INDONESIA ICHIBAN</h1>
+          <div style="font-size:12px;color:var(--muted)">Penempatan Tenaga Kerja ke Jepang</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#program">Program</a>
+        <a href="#proses">Proses</a>
+        <a href="#testi">Testimonial</a>
+        <a href="#kontak" class="cta">Daftar Sekarang</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-expanded="false" aria-controls="mobile-menu" id="mobileToggle" title="Buka menu">
+        ☰
+      </button>
+    </div>
+    <div id="mobile-menu" style="display:none;border-top:1px solid rgba(2,6,23,0.03)">
+      <div class="wrap" style="padding:12px 24px;display:flex;flex-direction:column;gap:8px">
+        <a href="#program">Program</a>
+        <a href="#proses">Proses</a>
+        <a href="#testi">Testimonial</a>
+        <a href="#kontak" class="cta btn-primary" style="display:inline-block;text-align:center">Daftar Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div class="hero-grid">
+        <div>
+          <h2>Pelatihan Praktis & Bahasa untuk Kerja di Jepang</h2>
+          <p class="lead">Program intensif 3–6 bulan: technical skills, bahasa Jepang (JLPT), budaya kerja, dan persiapan wawancara. Siap ditempatkan ke perusahaan Jepang mitra.</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" onclick="document.getElementById('kontak').scrollIntoView({behavior:'smooth'})">Daftar Sekarang</button>
+            <a class="btn btn-ghost" href="#program">Lihat Program</a>
+          </div>
+
+          <ul style="margin-top:16px;color:var(--muted);padding-left:18px">
+            <li>Instruktur berpengalaman & native speaker untuk latihan</li>
+            <li>Sertifikasi, praktek kerja, dan simulas wawancara</li>
+            <li>Dukungan pengurusan dokumen & penempatan</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Ganti gambar dengan photo suasana training atau ilustrasi -->
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Ilustrasi pelatihan" style="width:100%;height:100%;object-fit:cover"/>
+        </div>
+      </div>
+    </section>
+
+    <section id="program" class="wrap programs">
+      <h2>Program Unggulan</h2>
+      <p style="color:var(--muted);margin-top:6px">Pilih program sesuai target industri dan durasi yang Anda butuhkan.</p>
+
+      <div class="cards" style="margin-top:16px">
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Teknik Mesin" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div>
+            <h3>Teknik Mesin (Industrial)</h3>
+            <p>Latihan praktik mesin industri, keselamatan, dan vocabulary teknis yang umum dipakai perusahaan manufaktur di Jepang.</p>
+            <div style="margin-top:8px"><small style="color:var(--muted)">Durasi: 6 bulan • Sertifikat</small></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Perawatan" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div>
+            <h3>Perawatan Lansia (Care Worker)</h3>
+            <p>Praktik caregiving, kosakata keperawatan, dan etika kerja di fasilitas perawatan Jepang.</p>
+            <div style="margin-top:8px"><small style="color:var(--muted)">Durasi: 4–6 bulan • MoU partner rumah sakit</small></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1542223616-40f23f1a04b6?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="IT" style="width:100%;height:100%;object-fit:cover"/></div>
+          <div>
+            <h3>IT & Programming</h3>
+            <p>Dasar-dasar programming, praktik tim, bahasa teknis & komunikasi profesional untuk tim Jepang.</p>
+            <div style="margin-top:8px"><small style="color:var(--muted)">Durasi: 3 bulan • Portofolio</small></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="proses" class="wrap steps">
+      <h2>Proses Pendaftaran & Penempatan</h2>
+      <div class="steps-grid" style="margin-top:12px">
+        <div class="step" aria-hidden>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="num">1</div>
+            <div>
+              <strong>Pendaftaran & Seleksi</strong>
+              <div style="color:var(--muted);font-size:0.95rem">Registrasi online, tes dasar, dan wawancara awal.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="num">2</div>
+            <div>
+              <strong>Pelatihan Intensif</strong>
+              <div style="color:var(--muted);font-size:0.95rem">Kurikulum teknis + bahasa Jepang (JLPT preparation) + simulasi kerja.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="num">3</div>
+            <div>
+              <strong>Penempatan & Dokumen</strong>
+              <div style="color:var(--muted);font-size:0.95rem">Bantuan pengurusan visa, kontrak kerja, dan orientasi budaya kerja Jepang.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="num">4</div>
+            <div>
+              <strong>Pendampingan pasca-penempatan</strong>
+              <div style="color:var(--muted);font-size:0.95rem">Follow-up & dukungan komunikasi untuk 3 bulan awal di Jepang.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testi" class="wrap testimonials">
+      <h2>Testimonial Lulusan</h2>
+      <div class="test-grid" style="margin-top:12px">
+        <figure class="testimonial">
+          <blockquote>"Pelatihan membuat saya percaya diri untuk wawancara dan adaptasi di tempat kerja Jepang. Instruktur sangat membantu."</blockquote>
+          <figcaption style="margin-top:8px;color:var(--muted)">— Rudi, Penempatan ke perusahaan manufaktur, 2024</figcaption>
+        </figure>
+
+        <figure class="testimonial">
+          <blockquote>"Latihan bahasa & budaya benar-benar menolong saya memahami tata cara komunikasi di kantor Jepang."</blockquote>
+          <figcaption style="margin-top:8px;color:var(--muted)">— Siti, Care Worker, 2023</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap two-col" aria-labelledby="faqTitle">
+      <div>
+        <h2 id="faqTitle">Pertanyaan yang sering diajukan</h2>
+        <dl class="faq" style="margin-top:8px">
+          <dt>Berapa lama program berlangsung?</dt>
+          <dd>Antara 3 hingga 6 bulan tergantung program. Program Teknik biasanya 6 bulan, IT 3 bulan.</dd>
+
+          <dt>Apakah ada jaminan penempatan?</dt>
+          <dd>Kami bekerja sama dengan mitra perusahaan Jepang. Setelah lolos seleksi dan memenuhi persyaratan, kami bantu proses penempatan — namun penempatan tetap tergantung persetujuan perusahaan mitra.</dd>
+
+          <dt>Apakah ada dukungan visa?</dt>
+          <dd>Ya, kami membantu persiapan dokumen dan koordinasi dengan agen penempatan resmi.</dd>
+        </dl>
+      </div>
+
+      <aside id="kontak" class="contact-card">
+        <h3>Form Pendaftaran Singkat</h3>
+        <p style="color:var(--muted);margin-top:6px">Isi data singkat, tim kami akan menghubungi Anda.</p>
+        <form id="leadForm" onsubmit="return submitForm(event)" style="margin-top:8px">
+          <div class="form-row">
+            <input type="text" name="nama" placeholder="Nama lengkap" required />
+            <input type="tel" name="telp" placeholder="Nomor telepon" required />
+          </div>
+          <div style="margin-top:8px">
+            <input type="email" name="email" placeholder="Email" required />
+          </div>
+          <div style="margin-top:8px">
+            <select name="program" required style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(2,6,23,0.07)">
+              <option value="">Pilih program yang diminati</option>
+              <option>Teknik Mesin</option>
+              <option>Perawatan Lansia</option>
+              <option>IT & Programming</option>
+            </select>
+          </div>
+          <div style="margin-top:8px">
+            <textarea name="pesan" placeholder="Pesan singkat (opsional)" rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" type="submit">Kirim Pendaftaran</button>
+          <div id="formMsg" style="margin-top:8px;color:var(--muted);font-size:0.95rem;display:none"></div>
+        </form>
+      </aside>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        © <strong>Lembaga Pelatihan Kerja</strong> — Menyiapkan tenaga kerja profesional untuk Jepang.
+        <div style="color:var(--muted);font-size:0.9rem;margin-top:6px">Alamat kantor: Jl. Contoh No.1, Kota — Telp: (021) 000-000</div>
+      </div>
+      <div style="color:var(--muted);font-size:0.9rem">Dibangun untuk mobile-first & kecepatan.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
